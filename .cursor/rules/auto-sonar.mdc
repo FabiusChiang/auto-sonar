@@ -1,0 +1,70 @@
+---
+description: Auto-Sonar code quality pipeline rules for automated SonarQube issue fixing and Java/Spring Boot best practices
+globs: ["*.java", "pom.xml", "*.properties", "*.yml", "*.yaml"]
+alwaysApply: true
+---
+
+# Auto-Sonar Cursor Rules
+
+## Context
+This project uses an automated code quality pipeline with SonarQube integration. When SonarQube analysis reports are available, you should automatically fix issues and verify the fixes.
+
+## Workflow for SonarQube Issues
+
+When a SonarQube report is present at `./sonar-reports/sonar-report.json`:
+
+1. **Read the Report**: Parse the JSON report to identify code quality issues
+   - Look for issues with `resolved: false`
+   - Categorize by type: bugs, vulnerabilities, code smells
+   - Prioritize by severity: BLOCKER, CRITICAL, MAJOR, MINOR, INFO
+
+2. **Fix Issues**: For each issue:
+   - Locate the file and line number from the `component` and `line` fields
+   - Understand the issue message and rule key
+   - Apply appropriate fixes:
+     - **Code Smells**: Refactor code to improve maintainability
+     - **Bugs**: Fix logical errors
+     - **Vulnerabilities**: Address security issues
+   - Ensure fixes follow Java best practices and Spring Boot conventions
+
+3. **Verify Fixes**: After applying fixes:
+   - Run `mvn clean install` to ensure:
+     - Code compiles successfully
+     - All tests pass
+     - No new issues are introduced
+   - Re-run SonarQube analysis if needed
+
+4. **Iterate**: Continue fixing issues until:
+   - All critical and blocker issues are resolved
+   - All tests pass
+   - Maximum iteration limit is reached (default: 5 iterations)
+
+## Code Quality Standards
+
+- Follow Java 21 best practices
+- Use Spring Boot conventions
+- Write clean, maintainable code
+- Ensure proper error handling
+- Add appropriate comments where needed
+- Follow REST API best practices
+
+## File Locations
+
+- SonarQube reports: `./sonar-reports/sonar-report.json`
+- Quality gate status: `./sonar-reports/quality-gate.json`
+- Source code: `src/main/java/`
+- Tests: `src/test/java/`
+
+## Commands
+
+- Build and test: `mvn clean install`
+- Run tests only: `mvn test`
+- SonarQube analysis: `./pipeline.sh` or `mvn sonar:sonar`
+- Run application: `mvn spring-boot:run`
+
+## Important Notes
+
+- Always verify that tests pass after making changes
+- Don't break existing functionality while fixing issues
+- If an issue cannot be automatically fixed, document it in a comment
+- Prioritize security vulnerabilities and bugs over code smells
