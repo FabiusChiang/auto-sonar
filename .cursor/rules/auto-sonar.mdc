@@ -39,6 +39,8 @@ When a SonarQube report is present at `./sonar-reports/sonar-report.json`:
    - All tests pass
    - Maximum iteration limit is reached (default: 5 iterations)
 
+# No SonarQube issues detected in the latest report; no code changes or fixes are necessary.
+
 ## Code Quality Standards
 
 - Follow Java 21 best practices
